@@ -600,7 +600,7 @@ function pintarIngreso(error) {
     '<div><h1 class="versiculo">“Fe para comenzar, Dios para guiar y propósito para avanzar.” 🙏</h1><p>Que Dios bendiga cada venta, cada hogar y cada día de trabajo en JACK, AXEL y ARTHUR.</p></div>' +
     '<div class="escaparate"><div class="escena" id="escena">' + SEDES.map(function (s, i) { return '<div class="lamina' + (i === 0 ? ' on' : '') + '" data-i="' + i + '"><img class="fondo" src="' + LOGOS_COLOR[s] + '" alt=""><img class="frente" src="' + LOGOS_COLOR[s] + '" alt="' + esc(NOMBRE_SEDE[s]) + '"></div>'; }).join('') + '</div>' +
     '<div class="selector">' + SEDES.map(function (s, i) { return '<button type="button" class="' + (i === 0 ? 'on' : '') + '" data-a="vitrina" data-v="' + i + '"><b style="background:var(--' + s + ')"></b>' + esc(NOMBRE_SEDE[s]) + '</button>'; }).join('') + '</div></div></section>' +
-    '<section class="ingreso-form"><form id="form-ingreso" novalidate><img class="logo-emimjs" src="' + LOGO_EMIMJS + '" alt="EMIMJS"><h2>Ingresar</h2><small style="display:block;color:var(--niebla);margin-top:2px">Versión 13-dic-2026</small><p class="sub">Usa el correo y la contraseña de tu usuario.</p>' +
+    '<section class="ingreso-form"><form id="form-ingreso" novalidate><img class="logo-emimjs" src="' + LOGO_EMIMJS + '" alt="EMIMJS"><h2>Ingresar</h2><small style="display:block;color:var(--niebla);margin-top:2px">Versión 14-dic-2026</small><p class="sub">Usa el correo y la contraseña de tu usuario.</p>' +
     (error ? '<div class="msg-error">' + esc(error) + '</div>' : '') +
     '<div class="campo"><label for="correo">Correo</label><input class="entrada" id="correo" type="email" autocomplete="username" autofocus></div>' +
     '<div class="campo"><label for="clave">Contraseña</label><input class="entrada" id="clave" type="password" autocomplete="current-password"></div>' +
@@ -884,7 +884,7 @@ function abrirPerfil() {
   var m = $('#perfil-menu'); if (!m) return;
   if (m.innerHTML) { m.innerHTML = ''; return; }
   m.innerHTML = '<div class="perfil-menu"><div class="quien"><b>' + esc(S.perfil.nombre) + '</b><small>' + esc(ROLES[rol()] || rol()) + (S.perfil.almacen ? ' · ' + esc(S.perfil.almacen) : '') + '</small></div>' +
-    '<div style="padding:6px 14px;font-size:12px;color:var(--niebla)">Versión 13-dic-2026</div><button data-a="ayuda-abrir">❓ Centro de ayuda</button><button data-a="ver-perfil">👤 Ver perfil</button>' + (esAdmin() ? '<button data-a="respaldo">💾 Descargar copia de seguridad</button>' : '') + '<button data-a="cambiar-perfil">⇄ Cambiar de perfil</button><button data-a="salir">↪ Cerrar sesión</button></div>';
+    '<div style="padding:6px 14px;font-size:12px;color:var(--niebla)">Versión 14-dic-2026</div><button data-a="ayuda-abrir">❓ Centro de ayuda</button><button data-a="ver-perfil">👤 Ver perfil</button>' + (esAdmin() ? '<button data-a="respaldo">💾 Descargar copia de seguridad</button>' : '') + '<button data-a="cambiar-perfil">⇄ Cambiar de perfil</button><button data-a="salir">↪ Cerrar sesión</button></div>';
 }
 function cerrarPerfil() { var m = $('#perfil-menu'); if (m) m.innerHTML = ''; }
 
@@ -1156,7 +1156,7 @@ function htmlTirilla(v) {
 function vistaPreviaImpresion(titulo) {
   var area = $('#hazeelPrintArea'); if (!area) return;
   abrirCapa('<div class="ventana vista-impresion" role="dialog" aria-modal="true"><div class="ventana-cab"><h2>' + esc(titulo || '🖨️ Vista previa') + '</h2><button class="cerrar" data-a="cerrar" aria-label="Cerrar">×</button></div><div class="ventana-cuerpo">' +
-    '<div class="ticket-previa">' + area.innerHTML + '</div><div class="acciones-imp"><button class="btn" data-a="imp-confirmar">🖨️ Imprimir</button><button class="btn sec" data-a="cerrar">Cerrar</button></div></div></div>');
+    '<div class="ticket-previa">' + area.innerHTML + '</div><div class="acciones-imp"><button class="btn" data-a="vp-imprimir">🖨️ Imprimir</button><button class="btn sec" data-a="cerrar">Cerrar</button></div></div></div>');
 }
 function listaVendedores() {
   var m = {}; try { JSON.parse(localStorage.getItem('hz_vendedores') || '[]').forEach(function (n) { m[n] = 1; }); } catch (e) {}
@@ -2341,7 +2341,7 @@ VISTAS.nomina = {
       }).join(''), 'No hay pagos con esos filtros.');
   }
 };
-ACCIONES['imp-confirmar'] = function () { cerrarCapa(); var t = document.title; document.title = ''; setTimeout(function () { window.print(); document.title = t; }, 120); };
+ACCIONES['vp-imprimir'] = function () { cerrarCapa(); var t = document.title; document.title = ''; setTimeout(function () { window.print(); document.title = t; }, 120); };
 ACCIONES['nm-limpiar'] = function () { ['nmId', 'nmNombre', 'nmDoc', 'nmCargo', 'nmSalario', 'nmTel', 'nmIngreso', 'nmDia1', 'nmDia2'].forEach(function (id) { poner(id, ''); }); poner('nmPeriodicidad', 'Mensual'); VISTAS.nomina.diasForm(); $('#nmTit').textContent = 'Empleado'; var gb = document.querySelector('[data-a=nm-guardar]'); if (gb) gb.textContent = 'Guardar empleado'; };
 function resaltar(sec) { sec.scrollIntoView({ behavior: 'smooth', block: 'center' }); sec.style.transition = 'box-shadow .3s'; sec.style.boxShadow = '0 0 0 4px #8ED151, 0 14px 34px rgba(20,83,45,.15)'; setTimeout(function () { sec.style.boxShadow = ''; }, 2200); }
 ACCIONES['nm-editar'] = function (b, v) {
